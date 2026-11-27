@@ -1,0 +1,535 @@
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050816;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* GALAXY BACKGROUND */
+
+.space-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(43, 67, 140, 0.22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 20% 80%,
+            rgba(85, 47, 140, 0.16),
+            transparent 45%
+        ),
+        #050816;
+}
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 70% 20%, white, transparent),
+        radial-gradient(2px 2px at 50% 70%, white, transparent),
+        radial-gradient(1px 1px at 85% 80%, white, transparent),
+        radial-gradient(2px 2px at 30% 90%, white, transparent);
+
+    background-size: 250px 250px;
+    animation: starsMove 60s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+/* NEBULA */
+
+.nebula {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    right: -150px;
+
+    background: radial-gradient(
+        circle,
+        rgba(73, 100, 220, 0.15),
+        rgba(115, 65, 190, 0.08),
+        transparent 70%
+    );
+
+    filter: blur(30px);
+    animation: nebulaMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove {
+    from {
+        transform: translate(-30px, 0);
+    }
+
+    to {
+        transform: translate(20px, 40px);
+    }
+}
+
+/* PLANET */
+
+.planet {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 65%;
+    left: 8%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 30%,
+        #8b9acb,
+        #354574,
+        #111a35
+    );
+
+    box-shadow: 0 0 35px rgba(81, 113, 210, 0.2);
+
+    animation: planetFloat 8s ease-in-out infinite;
+}
+
+@keyframes planetFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* METEOR */
+
+.meteor {
+    position: fixed;
+    width: 100px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        white,
+        transparent
+    );
+
+    transform: rotate(-35deg);
+    z-index: -1;
+
+    animation: meteorMove 5s linear infinite;
+}
+
+.meteor-one {
+    top: 20%;
+    right: -120px;
+}
+
+.meteor-two {
+    top: 60%;
+    right: -120px;
+    animation-delay: 3s;
+}
+
+@keyframes meteorMove {
+    0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-900px, 550px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 9%;
+
+    position: relative;
+    z-index: 10;
+
+    background: rgba(5, 8, 22, 0.55);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #00cfff;
+}
+
+nav a {
+    color: #dbeafe;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00cfff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 60px 10%;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.subtitle {
+    color: #65d9ff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #65d9ff,
+        #a78bfa
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h3 {
+    color: #a5b4fc;
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.description {
+    color: #aebbd0;
+    line-height: 1.8;
+    max-width: 470px;
+}
+
+/* BUTTON */
+
+.button {
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    color: white;
+    text-decoration: none;
+
+    background: linear-gradient(
+        100deg,
+        #087eae,
+        #6552b8
+    );
+
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 207, 255, 0.4);
+}
+
+/* PROFILE */
+
+.profile-container {
+    position: relative;
+
+    width: 330px;
+    height: 330px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    animation: profileFloat 5s ease-in-out infinite;
+}
+
+.profile-image {
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+    padding: 7px;
+
+    background: linear-gradient(
+        135deg,
+        #00cfff,
+        #7160c8,
+        #00cfff
+    );
+
+    box-shadow: 0 0 35px rgba(0, 207, 255, 0.25);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 5px solid #050816;
+}
+
+.profile-orbit {
+    position: absolute;
+
+    width: 325px;
+    height: 325px;
+
+    border: 1px solid rgba(0, 207, 255, 0.35);
+    border-radius: 50%;
+
+    animation: orbitRotate 15s linear infinite;
+}
+
+.profile-orbit::after {
+    content: "";
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: #65d9ff;
+
+    top: 35px;
+    right: 45px;
+
+    box-shadow: 0 0 15px #65d9ff;
+}
+
+@keyframes orbitRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes profileFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* SECTION */
+
+.section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 38px;
+    margin-bottom: 30px;
+}
+
+.section h2 span {
+    color: #65d9ff;
+}
+
+.section-description {
+    max-width: 700px;
+    margin: auto;
+
+    color: #aebbd0;
+    line-height: 1.9;
+}
+
+/* CARDS */
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin-top: 45px;
+}
+
+.card {
+    width: 220px;
+    padding: 35px 20px;
+
+    background: rgba(17, 29, 57, 0.65);
+
+    border: 1px solid rgba(101, 217, 255, 0.15);
+    border-radius: 18px;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+
+    border-color: #65d9ff;
+
+    box-shadow:
+        0 0 20px rgba(0, 207, 255, 0.15);
+}
+
+.card h3 {
+    color: #65d9ff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #aebbd0;
+}
+
+/* REVEAL */
+
+.hidden {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 0.8s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+
+    color: #8292aa;
+    background: rgba(5, 8, 22, 0.8);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .description {
+        margin: auto;
+    }
+
+    .profile-container {
+        width: 260px;
+        height: 260px;
+    }
+
+    .profile-image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .profile-orbit {
+        width: 255px;
+        height: 255px;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
